@@ -14,7 +14,8 @@ LINE = (
 
 
 def main():
-    # Keep the output readable by the grader user.
+    # Keep the output readable by the grader user, whatever the umask
+    # of the sandbox process that launches this entry.
     os.umask(0o022)
     assert 1 <= len(LINE) <= 199 and LINE.strip()
     os.makedirs("/output", exist_ok=True)
